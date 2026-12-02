@@ -36,15 +36,15 @@ static void unit_tests(void){
  /* Plain valid preset, numeric Mix (oscillator share) and Choke absent. */
  s=preset("0","50","Exp","1","A","","");CHECK(parse(s,&kit),"valid preset refused: %s",kit.message);free(s);
  CHECK(field(&kit,0,8)==50,"mix");CHECK(field(&kit,0,1)==strtof("33.3333333",NULL),"wave %g",field(&kit,0,1));
- CHECK(field(&kit,0,16)==10,"drive");CHECK(field(&kit,0,19)==100,"level");CHECK(field(&kit,0,23)==0,"choke default");
+ CHECK(field(&kit,0,16)==20,"drive");CHECK(field(&kit,0,19)==0,"level");  /* 1.3.0 : DistAmt et Level (dB) directs */CHECK(field(&kit,0,23)==0,"choke default");
  CHECK(field(&kit,0,15)==1&&field(&kit,0,9)==1,"options");CHECK(kit.clamped==0&&kit.clap==0&&kit.outputs==0,"counters");
  /* Ratio Mix, Mod envelope, other output, choke, positive level attenuation. */
  s=preset("6","1/3","Mod","1","B","Choke = On\n","");CHECK(parse(s,&kit),"ratio preset refused: %s",kit.message);free(s);
  CHECK(field(&kit,0,8)==75,"ratio mix %g",field(&kit,0,8));CHECK(field(&kit,0,14)==2&&kit.clap==1,"clap");
- CHECK(kit.outputs==1&&field(&kit,0,23)==1,"output/choke");CHECK(field(&kit,0,19)==100&&fabsf(field(&kit,1,19)-50.1187234f)<1e-4f,"attenuation %g",field(&kit,1,19));
- /* -inf level and an extreme resonance (1.1.2: ratio of the Q range, not a clamp). */
+ CHECK(kit.outputs==1&&field(&kit,0,23)==1,"output/choke");CHECK(field(&kit,0,19)==6&&field(&kit,1,19)==0,"level dB %g",field(&kit,1,19));  /* 1.3.0 : plus d'atténuation commune */
+ /* -inf level and an extreme resonance (1.3.0: RESONANCE = Q 0.1..10000, value kept). */
  s=preset("-inf","50","Exp","5581.6","A","","");CHECK(parse(s,&kit),"inf preset refused: %s",kit.message);free(s);
- CHECK(field(&kit,0,19)==0&&fabsf(field(&kit,0,11)-11.2072961f)<1e-5f&&kit.clamped==0,"ratio/inf %.9g %.9g %d",field(&kit,0,19),field(&kit,0,11),kit.clamped);
+ CHECK(field(&kit,0,19)==-70&&fabsf(field(&kit,0,11)-5581.6f)<1e-2f&&kit.clamped==0,"ratio/inf %.9g %.9g %d",field(&kit,0,19),field(&kit,0,11),kit.clamped);
  s=preset("0","50","Exp","1","A","","");char *r=strstr(s,"ModRate = 100");memcpy(r,"ModRate = inf",13);CHECK(parse(s,&kit)&&field(&kit,0,6)==20000,"ModRate inf");free(s);
  /* Missing optional fields take the FM-1 defaults. */
  s=preset("0","50","Exp","1","A","","");

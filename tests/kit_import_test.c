@@ -43,7 +43,7 @@ int main(void){
   for(int b=0;b<2;b++)for(int f=0;f<PT_FIELDS;f++)assert(voice->banks[b][f]==want.values[v][f]);
   assert(voice->bank==0&&!voice->mute&&!voice->solo&&!p->source[v]&&p->sends[v][0]==0&&p->sends[v][1]==0);}
  assert(p->fx.param[REV_RETURN]==33&&p->fx_new==1);
- assert(p->v[0].banks[0][LEVEL]==100&&p->v[7].banks[0][ENV]==2&&p->v[0].banks[0][EQG]==30);
+ assert(p->v[0].banks[0][LEVEL]==6&&p->v[7].banks[0][ENV]==2&&p->v[0].banks[0][EQG]==30);
  text(p,"kit_status_display",buf,sizeof buf);assert(!strcmp(buf,"Imported: Kit Ü (90)"));
  /* Host notifications include voices, sends, sources and the status line. */
  {char key[80];int seen=0;for(int k=0;k<5000&&mpc_engine_changed(p,key,sizeof key);k++){if(!strcmp(key,"v7_env"))seen|=1;if(!strcmp(key,"send2_reverb"))seen|=2;if(!strcmp(key,"v4_source"))seen|=4;if(!strcmp(key,"kit_status"))seen|=8;if(!strcmp(key,"v3_mute"))seen|=16;}assert(seen==31);}

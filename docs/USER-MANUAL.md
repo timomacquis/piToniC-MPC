@@ -39,7 +39,7 @@ Choose **SYNTH** to shape a sound, **WAVETABLE** to scan a wavetable, or **SAMPL
 - **AMP ATTACK / DECAY** shape the amplitude envelope.
 - **PITCH MODE** selects a decay envelope, sine modulation or random modulation.
 - **PITCH AMOUNT** sets the pitch excursion in semitones.
-- **PITCH TIME / RATE** sets milliseconds in DECAY mode and Hz in SINE / RANDOM. The effective sine rate is capped at 2,000 Hz.
+- **PITCH TIME / RATE** sets milliseconds in DECAY mode and Hz in SINE / NOISE. SINE and NOISE swing the pitch by ±AMOUNT/2; NOISE is a sample-and-hold random value redrawn RATE times per second (Microtonic behaviour).
 - **PITCH VELOCITY** makes pitch modulation respond to playing velocity.
 
 ### WAVETABLE — scan a table (1.2.0)
@@ -99,7 +99,7 @@ The first two Q-Links become **TUNE and START**. Switch back to SYNTH and they r
 
 **FILTER MODE** selects LP, BP or HP. Shape it with **CUTOFF** and **RESONANCE**.
 
-**NOISE ATTACK / DECAY** set the noise envelope. Choose **EXP**, **LINEAR** or **CLAP** with NOISE ENVELOPE.
+**NOISE ATTACK / DECAY** set the noise envelope. Choose **EXP**, **LINEAR** or **MOD** with NOISE ENVELOPE. MOD repeats short bursts during the attack, as in Microtonic.
 
 **STEREO NOISE** uses independent noise sources on the two sides. OFF uses a common source.
 
@@ -107,11 +107,11 @@ The first two Q-Links become **TUNE and START**. Switch back to SYNTH and they r
 
 ![πToniC — CHARACTER](images/character-force-1.0.2.png)
 
-Want a little bite? Turn up **DRIVE**.
+Want a little bite? Turn up **DRIVE** (0–100 %, the Microtonic distortion amount).
 
 Shape the colour with **EQ FREQUENCY / GAIN**.
 
-**LEVEL** sets its volume. **OSC VELOCITY / NOISE VELOCITY** control the two velocity responses. **PAN** places the voice in stereo.
+**LEVEL** sets its volume in dB (−inf to +10 dB; 0 dB is the Microtonic reference level). **OSC VELOCITY / NOISE VELOCITY** control the two velocity responses. **PAN** places the voice in stereo.
 
 Voices in the same **CHOKE GROUP** cut one another off. Choose OFF to let them ring independently.
 

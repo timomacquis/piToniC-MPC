@@ -33,7 +33,7 @@ def engine_text(x):
 def xpl_banks(path):
  state=ET.parse(path).getroot().find('state').text.strip()
  bank=decode(state);size=struct.unpack('>I',bank[156:160])[0];chunk=bank[160:160+size].split(b'\0')[0].decode()
- t=chunk.split();assert t[0]=='PT1',path.name;voices=[];at=2
+ t=chunk.split();assert t[0]=='PT2',path.name;voices=[];at=2
  for v in range(8):
   at+=3;voices.append((t[at:at+24],t[at+24:at+48]));at+=48
  return voices

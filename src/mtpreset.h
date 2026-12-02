@@ -169,14 +169,14 @@ static int mt_convert(MTParser *p,MTKit *kit){
      if(slash){if(!mt_number(s,(int)(slash-s),&a)||!mt_number(slash+1,n-(int)(slash-s)-1,&b)||!isfinite(a)||!isfinite(b)||a<0||b<0||a+b<=0)return mt_bad(p,v,f,"invalid");x=100*b/(a+b);}
      else{if(!mt_number(s,n,&a))return mt_bad(p,v,f,"invalid");x=100-a;}
      break;}
-    case 16:if(!mt_number(s,n,&x))return mt_bad(p,v,f,"invalid");x*=.5;break; /* 0..100 -> DRIVE dB */
+    case 16:if(!mt_number(s,n,&x))return mt_bad(p,v,f,"invalid");break; /* 1.3.0 (moteur πToresQ) : DistAmt 0..100 = DRIVE */
     case 11:{ /* 1.1.2: Q 0.1..10000 placed at the same ratio of RESONANCE 0.1..20 */
      if(!mt_number(s,n,&x))return mt_bad(p,v,f,"invalid");
      double q=x<MT_Q_LO?MT_Q_LO:x>MT_Q_HI?MT_Q_HI:x;if(q!=x)kit->clamped++;
      /* bounds read back as decimals (fields.h stores floats) to match the converter */
      char b[32];snprintf(b,sizeof b,"%.7g",pt_fields[f].lo);double lo=strtod(b,NULL);snprintf(b,sizeof b,"%.7g",pt_fields[f].hi);double hi=strtod(b,NULL);
      x=lo+(q-MT_Q_LO)/(MT_Q_HI-MT_Q_LO)*(hi-lo);break;}
-    case 19:x=100*pow(10,(level[v]-attenuation)/20);break;
+    case 19:x=level[v]<-70?-70:level[v];break;  /* 1.3.0 (moteur πToresQ) : Level en dB, sans atténuation */
     default:if(!mt_number(s,n,&x))return mt_bad(p,v,f,"invalid");
    }
    if(o<0)return mt_bad(p,v,f,"unknown");

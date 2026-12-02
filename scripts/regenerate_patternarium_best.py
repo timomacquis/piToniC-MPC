@@ -1,4 +1,4 @@
-"""1.1.2 : reconvertit les 150 kits Patternarium BEST déjà tirés (SELECTION.json), sans nouveau tirage.
+"""1.1.2, repris en 1.3.0 (moteur πToresQ) : reconvertit les 150 kits Patternarium BEST déjà tirés (SELECTION.json), sans nouveau tirage.
 
 Mêmes sources, même ordre, mêmes noms et fichiers .xpl ; seules les valeurs suivent les règles
 d'import courantes (convert() de convert_microtonic_private.py, identique au lecteur C src/mtpreset.h).
@@ -38,6 +38,6 @@ try:
    kit.update(state_sha256=digest,level_attenuation_db=attenuation,voices=notes)
 finally:api.destroy(engine)
 assert len(seen)==150 and len(list(presets.glob('*.xpl')))==150
-sel['conversion_rules']='1.1.2';report['conversion_rules']='1.1.2'
+sel['conversion_rules']='1.3.0';report['conversion_rules']='1.3.0'
 (bank/'SELECTION.json').write_text(json.dumps(sel,ensure_ascii=False,indent=2)+'\n');(bank/'CONVERSION-REPORT.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-print(f'150 kits reconvertis (règles 1.1.2), {changed} états modifiés ; noms, fichiers et ordre inchangés.')
+print(f'150 kits reconvertis (règles 1.3.0), {changed} états modifiés ; noms, fichiers et ordre inchangés.')

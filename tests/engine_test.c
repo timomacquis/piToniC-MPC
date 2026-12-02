@@ -18,7 +18,14 @@ int main(void){
  for(int i=0;i<8;i++){char k[64],s[32];snprintf(k,sizeof k,"select%d",i);set(p,k,"1");snprintf(s,sizeof s,"%d",100+i);set(p,"q0_0",s);set(p,"compare","1");snprintf(s,sizeof s,"%d",300+i);set(p,"q0_0",s);}
  assert(get(p,"state",saved,sizeof saved)>0);set(q,"state",saved);assert(param(q,"state_valid")==1);assert(get(q,"state",check,sizeof check)>0);assert(!strcmp(saved,check));
  set(q,"state","PT1 0 nan");assert(param(q,"state_valid")==0);get(q,"state",check,sizeof check);assert(!strcmp(saved,check));
- set(p,"v7_level","65");set(p,"v7_pan","-34");set(p,"v7_choke","2");set(p,"v7_mute","1");set(p,"random","1");assert(param(p,"v7_level")==65&&param(p,"v7_pan")==-34&&param(p,"v7_choke")==2&&param(p,"v7_mute")==1);assert(param(p,"v6_freq")==306);
+ { /* 1.3.0 : état PT1 (1.2.0) converti : LEVEL 80 % -> 20.log10(0,8) - 4,9 dB, DRIVE 5 dB -> 10 %, RESONANCE 20 gardée. */
+  PT *o=create(0);char old[16384];int u=snprintf(old,sizeof old,"PT1 3 ");
+  for(int v=0;v<8;v++){u+=snprintf(old+u,sizeof old-u,"%d 0 0 ",v==2);for(int b=0;b<2;b++)for(int f=0;f<PT_FIELDS;f++){float x=pt_fields[f].def;if(f==LEVEL)x=v==1?0:80;if(f==DRIVE)x=5;if(f==RES)x=20;if(f==CUT)x=2500;u+=snprintf(old+u,sizeof old-u,"%.9g ",x);}}
+  set(o,"state",old);assert(param(o,"state_valid")==1);float l=param(o,"v0_level");assert(fabsf(l-(20*log10f(.8f)+20*log10f(.25f/OUT_GAIN)))<1e-4f);
+  assert(param(o,"v1_level")==-70&&param(o,"v0_drive")==10&&param(o,"v0_res")==20);
+  char st[32768];assert(get(o,"state",st,sizeof st)>0&&!strncmp(st,"PT2 3 ",6));
+  snprintf(old,sizeof old,"PT1 0 0 0 0 1000");set(o,"state",old);assert(param(o,"state_valid")==0);destroy(o);}
+ set(p,"v7_level","-6");set(p,"v7_pan","-34");set(p,"v7_choke","2");set(p,"v7_mute","1");set(p,"random","1");assert(param(p,"v7_level")==-6&&param(p,"v7_pan")==-34&&param(p,"v7_choke")==2&&param(p,"v7_mute")==1);assert(param(p,"v6_freq")==306);
  get(p,"v0_modmode_display",text,sizeof text);assert(!strcmp(text,"DECAY"));
  destroy(p);destroy(q);
  p=create(0);q=create(0);note(p,36,127);note(q,36,127);int16_t a[256],b[256];render(p,a,128);render(q,b,17);render(q,b+34,111);assert(!memcmp(a,b,sizeof a));

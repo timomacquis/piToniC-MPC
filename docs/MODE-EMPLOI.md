@@ -47,9 +47,9 @@ Choisissez **SYNTH** pour créer un son, **WAVETABLE** pour balayer une table d�
 - **FREQUENCY** : fréquence de l’oscillateur.
 - **WAVE MORPH** : transition sinus → triangle → dent de scie → carré.
 - **AMP ATTACK / DECAY** : attaque et décroissance de l’amplitude.
-- **PITCH MODE** : enveloppe DECAY, modulation SINE ou RANDOM.
+- **PITCH MODE** : enveloppe DECAY, modulation SINE ou NOISE (valeur aléatoire tenue, tirée RATE fois par seconde).
 - **PITCH AMOUNT** : excursion de hauteur, positive ou négative.
-- **PITCH TIME / RATE** : durée en ms en mode DECAY, vitesse en Hz en SINE / RANDOM.
+- **PITCH TIME / RATE** : durée en ms en mode DECAY, vitesse en Hz en SINE / NOISE ; ces deux modes font varier la hauteur de ±AMOUNT/2, comme Microtonic.
 - **PITCH VELOCITY** : influence de la vélocité sur la modulation de hauteur.
 
 La vitesse effective du mode SINE est limitée à 2 000 Hz.
@@ -110,18 +110,18 @@ Les deux premiers Q-Links deviennent **TUNE et START**. Repassez en SYNTH : ils 
 - **NOISE MIX** : équilibre oscillateur / bruit.
 - **FILTER MODE** : LP, BP ou HP ; **CUTOFF / RESONANCE** façonnent le bruit.
 - **NOISE ATTACK / DECAY** : enveloppe du bruit.
-- **NOISE ENVELOPE** : EXP, LINEAR ou CLAP.
+- **NOISE ENVELOPE** : EXP, LINEAR ou MOD (rafales répétées pendant l’attaque, comme Microtonic).
 - **STEREO NOISE** : bruits indépendants à gauche et à droite ; OFF conserve un bruit commun.
 
 ## CHARACTER
 
 ![πToniC — CHARACTER](images/character-force-1.0.2.png)
 
-Un peu de mordant ? Montez **DRIVE**.
+Un peu de mordant ? Montez **DRIVE** (0–100 %, la quantité de distorsion de Microtonic).
 
 Pour changer la couleur, jouez avec **EQ FREQUENCY / GAIN**.
 
-**LEVEL, OSC VELOCITY, NOISE VELOCITY et PAN** règlent le niveau, les sensibilités à la vélocité et le panoramique.
+**LEVEL, OSC VELOCITY, NOISE VELOCITY et PAN** règlent le niveau (LEVEL en dB, de −inf à +10 dB, 0 dB = niveau de référence de Microtonic), les sensibilités à la vélocité et le panoramique.
 
 Les voix d’un même **CHOKE GROUP** se coupent mutuellement. OFF les laisse indépendantes.
 

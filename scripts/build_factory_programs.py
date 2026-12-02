@@ -9,7 +9,7 @@ items=[];names=set()
 selection=private/'SELECTION.json'
 paths=[private/'Presets'/r['file'] for r in json.loads(selection.read_text())['presets']] if selection.exists() else sorted((private/'Presets').glob('*.xpl'))
 for path in paths:
- root=E.parse(path).getroot();raw=decode(root.findtext('state'));assert raw[:4]==b'CcnK' and raw[8:12]==b'FBCh';chunk=raw[160:];assert len(chunk)==struct.unpack('>I',raw[156:160])[0] and chunk[-1:]==b'\0';state=chunk[:-1].decode('ascii');assert state.startswith('PT1 ')
+ root=E.parse(path).getroot();raw=decode(root.findtext('state'));assert raw[:4]==b'CcnK' and raw[8:12]==b'FBCh';chunk=raw[160:];assert len(chunk)==struct.unpack('>I',raw[156:160])[0] and chunk[-1:]==b'\0';state=chunk[:-1].decode('ascii');assert state.startswith('PT2 ')  # 1.3.0
  full=root.findtext('preset');name=full[:23];index=2
  while name in names:
   suffix=f' [{index}]';name=full[:23-len(suffix)]+suffix;index+=1
