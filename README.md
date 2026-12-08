@@ -9,11 +9,11 @@ Its sound engine includes pitch modulation, amplitude envelopes, drive, EQ and i
 Shared stereo reverb and tempo-synced delay complete the engine.
 
 
-![πToniC 1.3.1 on Akai Force](docs/images/Remote%20Screen%202026-12-07%2018.46.41.png)
+![πToniC 1.4.0 on Akai Force](docs/images/1.4.0/mixer.png)
 
 ## Features
 
-- Light interface with colour-coded voices, values below knobs and graphical sound displays.
+- Light interface with large knobs, colour-coded voices and graphs that follow the settings.
 - Five pages: MIXER, TONE, NOISE, CHARACTER and EFFECTS.
 
 
@@ -35,11 +35,11 @@ Shared stereo reverb and tempo-synced delay complete the engine.
 
 ## Download and install
 
-πToniC **1.3.1** — [release v1.3.1](https://github.com/timomacquis/piToniC-MPC/releases/tag/v1.3.1):
+πToniC **1.4.0** — [release v1.4.0](https://github.com/timomacquis/piToniC-MPC/releases/tag/v1.4.0):
 
 | Device generation | Download |
 | --- | --- |
-| **Gen1 / Force** (ARM32) and **Gen2** (ARM64, not tested on hardware) | [piToniC-1.3.1-mpc-sdk.zip](https://github.com/timomacquis/piToniC-MPC/releases/download/v1.3.1/piToniC-1.3.1-mpc-sdk.zip) |
+| **Gen1 / Force** (ARM32) and **Gen2** (ARM64, not tested on hardware) | [piToniC-1.4.0-mpc-sdk.zip](https://github.com/timomacquis/piToniC-MPC/releases/download/v1.4.0/piToniC-1.4.0-mpc-sdk.zip) |
 
 Unzip, copy the folder **`Timo - VST - πToniC`** into **`VST2 Plugins`** at the root of a drive (User Memory: `/sdcard/VST2 Plugins`), then restart MPC. This is the installation method defined by Akai's plugin SDK: no installer script, no `Synths` folder, no MPC.settings entry. Requires MPC OS 3.10.1+ with Enhancements and External Plugin Support enabled. Hardware use: Akai Force.
 
@@ -54,31 +54,31 @@ Factory sends start at zero. Raise a REVERB or DELAY send in MIXER, then adjust 
 [User manual](docs/USER-MANUAL.md) · [Mode d’emploi français](docs/MODE-EMPLOI.md)
 
 
-## Interface on Akai Force (1.3.1)
+## Interface (1.4.0)
 
 ### TONE / SYNTH
 
-![TONE / SYNTH](docs/images/Remote%20Screen%202026-12-07%2018.48.23.png)
+![TONE / SYNTH](docs/images/1.4.0/tone-synth.png)
 
 ### TONE / WAVETABLE
 
-![TONE / WAVETABLE](docs/images/Remote%20Screen%202026-12-07%2018.48.52.png)
+![TONE / WAVETABLE](docs/images/1.4.0/tone-wavetable.png)
 
 ### TONE / SAMPLE
 
-![TONE / SAMPLE](docs/images/Remote%20Screen%202026-12-07%2018.49.32.png)
+![TONE / SAMPLE](docs/images/1.4.0/tone-sample.png)
 
 ### NOISE
 
-![NOISE](docs/images/Remote%20Screen%202026-12-07%2018.50.28.png)
+![NOISE](docs/images/1.4.0/noise.png)
 
 ### CHARACTER
 
-![CHARACTER](docs/images/Remote%20Screen%202026-12-07%2018.50.41.png)
+![CHARACTER](docs/images/1.4.0/character.png)
 
 ### EFFECTS
 
-![EFFECTS](docs/images/Remote%20Screen%202026-12-07%2018.51.55.png)
+![EFFECTS](docs/images/1.4.0/effects.png)
 
 ## Import additional kits
 
@@ -101,7 +101,7 @@ Unofficial community software; not affiliated with Akai, inMusic or Sonic Charge
 
 ## Offline illustrated manuals
 
-- English illustrated manual · [PDF](docs/piToniC-1.3.1-User-manual-EN.pdf) · [Offline HTML](docs/USER-MANUAL.html) (use **Download raw file**, then open in a browser)
-- [Mode d'emploi HTML français](docs/MODE-EMPLOI.html)
+- English illustrated manual · [PDF](docs/manuals/1.4.0/piToniC-1.4.0-User-manual-EN.pdf) · [Offline HTML](docs/USER-MANUAL.html) (use **Download raw file**, then open in a browser)
+- Mode d'emploi français · [PDF](docs/manuals/1.4.0/piToniC-1.4.0-Mode-emploi-FR.pdf) · [HTML](docs/MODE-EMPLOI.html)
 
 Download the raw HTML file to read offline with all screenshots embedded.

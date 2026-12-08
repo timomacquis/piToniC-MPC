@@ -12,7 +12,7 @@
 ## Install or update
 
 1. Save your project.
-2. Download [piToniC 1.3.1 SDK ZIP](https://github.com/timomacquis/piToniC-MPC/releases/download/v1.3.1/piToniC-1.3.1-mpc-sdk.zip) and check it against its `.sha256` file.
+2. Download [piToniC 1.4.0 SDK ZIP](https://github.com/timomacquis/piToniC-MPC/releases/download/v1.4.0/piToniC-1.4.0-mpc-sdk.zip) and check it against its `.sha256` file.
 3. Unzip it. It contains the folder **`Timo - VST - πToniC`** (with `INSTALL.txt` inside).
 4. Copy that folder into **`VST2 Plugins`** at the root of a drive. On the internal User Memory this is `/sdcard/VST2 Plugins/`. When updating, back up the previous plugin folder outside `VST2 Plugins`, then replace it entirely.
 5. Restart the MPC app (or the device). πToniC appears in the plugin browser under **External Plugins**.
