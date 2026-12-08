@@ -1,0 +1,24 @@
+πToniC — licence
+
+The πToniC code and documentation written for this project are licensed under the
+PolyForm Noncommercial License 1.0.0:
+
+    https://polyformproject.org/licenses/noncommercial/1.0.0
+
+Anyone who receives a copy of any part of this software must also receive these terms
+or the URL above, and the following notice:
+
+Required Notice: Copyright (c) 2026 Timo (https://github.com/timomacquis/piToniC-MPC)
+
+In short: you may use, study, change and share πToniC for any noncommercial purpose.
+Selling it, or including it in a commercial product, is not permitted without the
+author's written agreement.
+
+Third-party components keep their own licences (MIT for WeirdDrums, Weird Dreams, the MPC
+VST wrapper, Open MPC release tools, Tidal Verb, Dub Station, CHOMPI and DaisySP; SIL OFL
+for Titillium Web). Their licence files are kept in their folders; see THIRD-PARTY.md.
+Patternarium kits retain their separate distribution terms.
+
+No licence is granted to any trademark: "πToniC", "Microtonic", "Patternarium" and
+"Sonic Charge" may not be used to name, describe or promote a derived work without the
+permission of their owners. See "Legal notice" in THIRD-PARTY.md.
